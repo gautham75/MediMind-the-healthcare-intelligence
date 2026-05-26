@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}MediMind{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='main.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="brand-bar">
+        <a class="brand-link" href="{{ url_for('home') }}">
+          <span class="brand-mark">MM</span>
+          <span class="brand-title">MediMind</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="{{ url_for('home') }}" class="nav-item {% if active_page == 'home' %}active{% endif %}">Home</a>
+          <a href="{{ url_for('chatbot') }}" class="nav-item {% if active_page == 'chatbot' %}active{% endif %}">Chatbot</a>
+          <a href="{{ url_for('stats') }}" class="nav-item {% if active_page == 'stats' %}active{% endif %}">Statistics</a>
+          <a href="{{ url_for('videos') }}" class="nav-item {% if active_page == 'videos' %}active{% endif %}">Video Solutions</a>
+          <a href="{{ url_for('routine') }}" class="nav-item {% if active_page == 'routine' %}active{% endif %}">Routine Planner</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        {% if session.get('user') %}
+          <a class="button button-secondary" href="{{ url_for('dashboard') }}">Dashboard</a>
+          <a class="button button-secondary" href="{{ url_for('auth_logout') }}">Logout</a>
+        {% else %}
+          <a class="button button-secondary" href="{{ url_for('login') }}">Login</a>
+        {% endif %}
+      </div>
+    </header>
+
+    <main class="page-content">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div>© {{ config.get('APP_NAME', 'MediMind') }} 2026</div>
+      <div>Modern health companion for symptoms, videos, plans and analytics.</div>
+    </footer>
+  </div>
+
+  <div id="page-loader" class="page-loader hidden">Loading...</div>
+
+  <div id="video-modal" class="video-modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button id="video-modal-close" class="modal-close" aria-label="Close video player">✖</button>
+      <div class="modal-video-wrap">
+        <iframe id="video-player" width="100%" height="100%" src="" title="Video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div id="video-modal-title" class="modal-video-title"></div>
+    </div>
+  </div>
+</body>
+</html>

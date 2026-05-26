@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Routine Planner | MediMind{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="page-head-copy">
+    <p class="eyebrow">Daily Routine Generator</p>
+    <h1>Create a personalized wellness routine for every part of your day.</h1>
+    <p>Generate schedules for morning, afternoon, evening and night with reminders and habit tracking.</p>
+  </div>
+</section>
+
+<section class="routine-grid">
+  <article class="routine-card">
+    <div class="routine-card-header">
+      <h3>Morning Routine</h3>
+      <span>6:00AM - 9:00AM</span>
+    </div>
+    <ul>
+      <li><strong>6:00AM</strong> Wake up and hydrate with 300ml water.</li>
+      <li><strong>6:30AM</strong> Light stretching & breathing exercises.</li>
+      <li><strong>7:00AM</strong> Healthy breakfast and nutrition plan.</li>
+    </ul>
+  </article>
+  <article class="routine-card">
+    <div class="routine-card-header">
+      <h3>Afternoon Routine</h3>
+      <span>12:00PM - 4:00PM</span>
+    </div>
+    <ul>
+      <li><strong>12:00PM</strong> Balanced lunch with lean protein.</li>
+      <li><strong>2:00PM</strong> Short walk or mobility break.</li>
+      <li><strong>3:30PM</strong> Hydration reminder and healthy snack.</li>
+    </ul>
+  </article>
+  <article class="routine-card">
+    <div class="routine-card-header">
+      <h3>Evening Routine</h3>
+      <span>5:30PM - 8:30PM</span>
+    </div>
+    <ul>
+      <li><strong>5:30PM</strong> Fitness session or yoga flow.</li>
+      <li><strong>7:00PM</strong> Light dinner and relaxation.</li>
+      <li><strong>8:00PM</strong> Mindfulness or journaling.</li>
+    </ul>
+  </article>
+  <article class="routine-card">
+    <div class="routine-card-header">
+      <h3>Night Routine</h3>
+      <span>9:00PM - 10:30PM</span>
+    </div>
+    <ul>
+      <li><strong>9:00PM</strong> Prepare for sleep and screen-free time.</li>
+      <li><strong>9:30PM</strong> Light meditation or breathing.</li>
+      <li><strong>10:00PM</strong> Sleep by 10:30PM for recovery.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="routine-actions">
+  <button class="button button-primary">Generate a custom routine</button>
+  <button class="button button-secondary">Download PDF</button>
+  <span class="note">Edit this routine in the dashboard for personalized tracking.</span>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Video Solutions | MediMind{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="page-head-copy">
+    <p class="eyebrow">Health Video Solutions</p>
+    <h1>Find expert health videos for symptoms, fitness, and wellbeing.</h1>
+    <p>Search, filter and play guided videos with a modern card layout and instant preview.</p>
+  </div>
+</section>
+
+<section class="video-search-panel">
+  <div class="search-bar-row">
+    <form id="video-search-form" class="video-search-form">
+      <input id="video-search-input" type="search" placeholder="Search health videos by symptom or topic" aria-label="Search videos" />
+      <button id="video-search-voice" type="button" class="control-btn">🎙️ Voice</button>
+      <button type="submit" class="button button-primary">Search</button>
+    </form>
+  </div>
+
+  <div class="category-filters" aria-label="Video categories">
+    <button class="category-btn active" data-category="Fitness">Fitness</button>
+    <button class="category-btn" data-category="Mental Health">Mental Health</button>
+    <button class="category-btn" data-category="Nutrition">Nutrition</button>
+    <button class="category-btn" data-category="Yoga">Yoga</button>
+    <button class="category-btn" data-category="Weight Loss">Weight Loss</button>
+    <button class="category-btn" data-category="Diabetes">Diabetes</button>
+    <button class="category-btn" data-category="Heart Health">Heart Health</button>
+  </div>
+
+  <div id="video-search-loader" class="video-loader hidden">Fetching videos...</div>
+
+  <div id="video-results" class="video-grid"></div>
+</section>
+
+<section class="recommended-section">
+  <div class="section-title-row">
+    <h2>Recommended for you</h2>
+    <p>Based on your chatbot conversations and recent searches.</p>
+  </div>
+  <div id="recommended-videos" class="video-grid small-grid"></div>
+</section>
+{% endblock %}

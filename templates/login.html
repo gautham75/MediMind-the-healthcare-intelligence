@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Login | MediMind{% endblock %}
+{% block content %}
+<section class="login-shell">
+  <div class="login-panel login-info">
+    <div>
+      <p class="eyebrow">Welcome back</p>
+      <h1>Sign in to your health dashboard</h1>
+      <p>Access personalized insights, video recommendations, and routine plans.</p>
+    </div>
+    <div class="login-illustration">
+      <div class="illustration-circle"></div>
+      <p>Track your wellness with a beautiful analytics dashboard.</p>
+    </div>
+  </div>
+  <div class="login-panel login-form-panel">
+    <div class="auth-controls">
+      <button class="button button-secondary active">Login</button>
+      <button class="button button-secondary">Sign up</button>
+    </div>
+    <form class="auth-form" method="post" action="{{ url_for('auth_login') }}">
+      <label>Email address</label>
+      <input name="email" type="email" placeholder="you@example.com" required />
+      <label>Password</label>
+      <input name="password" type="password" placeholder="Enter your password" required />
+      <div class="auth-meta">
+        <label><input type="checkbox" name="remember" /> Remember me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+      <button class="button button-primary" type="submit">Continue</button>
+      <div class="divider"><span>or</span></div>
+      <button class="button button-secondary google-btn" type="button" onclick="location.href='{{ url_for('auth_google') }}'">Continue with Google</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

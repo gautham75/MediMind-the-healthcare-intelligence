@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up | MediMind{% endblock %}
+{% block content %}
+<section class="login-shell">
+  <div class="login-panel login-info">
+    <div>
+      <p class="eyebrow">Create an account</p>
+      <h1>Join MediMind</h1>
+      <p>Save your health data, track progress, and get personalized recommendations.</p>
+    </div>
+  </div>
+  <div class="login-panel login-form-panel">
+    <form class="auth-form" method="post" action="{{ url_for('auth_register') }}">
+      <label>Email address</label>
+      <input name="email" type="email" placeholder="you@example.com" required />
+      <label>Password</label>
+      <input name="password" type="password" placeholder="Create a password" required />
+      <label>Confirm password</label>
+      <input name="confirm" type="password" placeholder="Confirm password" required />
+      <button class="button button-primary" type="submit">Create account</button>
+      <div class="divider"><span>or</span></div>
+      <a href="{{ url_for('login') }}" class="button button-secondary">Back to login</a>
+    </form>
+  </div>
+</section>
+{% endblock %}

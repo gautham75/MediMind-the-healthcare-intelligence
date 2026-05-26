@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Chatbot | MediMind{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="page-head-copy">
+    <p class="eyebrow">AI healthcare assistant</p>
+    <h1>Talk to MediMind for fast symptom insight and guidance.</h1>
+    <p>Use voice input, chat history, and suggested questions for a smarter health conversation.</p>
+  </div>
+</section>
+
+<section class="chat-view">
+  <article class="chat-panel">
+    <div class="panel-top">
+      <div>
+        <h2>Health Chat</h2>
+        <p>Ask about symptoms, conditions, or wellness tips.</p>
+      </div>
+      <div class="chat-controls">
+        <button id="voice-btn" type="button" class="control-btn">🎙️ Voice</button>
+        <button id="read-btn" type="button" class="control-btn">🔊 Read</button>
+        <button id="clear-btn" type="button" class="control-btn">✖ Clear</button>
+      </div>
+    </div>
+
+    <div id="chat-box" class="chat-box" aria-live="polite"></div>
+
+    <form id="input-form" class="input-area" action="javascript:void(0);">
+      <input id="user-input" type="text" placeholder="Ask your health question..." aria-label="Type your question" autocomplete="off" />
+      <button id="send-btn" type="submit" class="send-btn">Send</button>
+    </form>
+  </article>
+
+  <aside class="chat-suggestions">
+    <div class="panel-card">
+      <h3>Suggested health queries</h3>
+      <ul class="suggestion-list">
+        <li>How to manage stress?</li>
+        <li>Symptoms of dehydration</li>
+        <li>Best foods for diabetes</li>
+        <li>How to improve sleep quality</li>
+        <li>Yoga for back pain</li>
+      </ul>
+    </div>
+    <div class="panel-card">
+      <h3>Recommended videos</h3>
+      <p>Open the Video Solutions page to watch curated health videos.</p>
+      <a href="{{ url_for('videos') }}" class="button button-primary">View Video Solutions</a>
+    </div>
+  </aside>
+</section>
+{% endblock %}

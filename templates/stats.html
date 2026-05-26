@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% block title %}Health Analytics | MediMind{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="page-head-copy">
+    <p class="eyebrow">Health Dashboard</p>
+    <h1>Track your progress with smart analytics and wellness insights.</h1>
+    <p>Personalized health score, charts and interactive progress components.</p>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card">
+    <span class="stat-label">BMI</span>
+    <h3>22.4</h3>
+    <p>Healthy range for your profile.</p>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Health score</span>
+    <h3>87%</h3>
+    <p>Strong overall status with room to optimize sleep.</p>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Water intake</span>
+    <h3>1.8L</h3>
+    <p>Goal: 2.5L</p>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Sleep quality</span>
+    <h3>78%</h3>
+    <p>Improving with a consistent nightly routine.</p>
+  </article>
+</section>
+
+<section class="charts-grid">
+  <div class="chart-card">
+    <div class="chart-card-title">Weekly weight progress</div>
+    <canvas id="chart-weight"></canvas>
+  </div>
+  <div class="chart-card">
+    <div class="chart-card-title">Sleep quality</div>
+    <canvas id="chart-sleep"></canvas>
+  </div>
+  <div class="chart-card full-width">
+    <div class="chart-card-title">Hydration and calorie trends</div>
+    <canvas id="chart-hydration"></canvas>
+  </div>
+</section>
+
+<section class="insights-panel">
+  <div class="panel-card">
+    <h3>AI Suggestions</h3>
+    <ul>
+      <li>Increase water intake in the morning to hit 2.5L.</li>
+      <li>Try a light yoga session before bed for better sleep.</li>
+      <li>Choose whole-food snacks to support balanced energy.</li>
+    </ul>
+  </div>
+  <div class="panel-card">
+    <h3>Goal Progress</h3>
+    <div class="progress-meter">
+      <span>Weight loss goal</span>
+      <div class="progress-bar"><span style="width: 68%;"></span></div>
+      <small>68% complete</small>
+    </div>
+    <div class="progress-meter">
+      <span>Stress reduction</span>
+      <div class="progress-bar"><span style="width: 54%;"></span></div>
+      <small>54% complete</small>
+    </div>
+  </div>
+</section>
+
+<section class="profile-panel">
+  <div class="panel-card">
+    <h3>Your Profile</h3>
+    <form id="profile-form">
+      <div>
+        <label>Age</label>
+        <input id="profile-age" name="age" type="number" min="0" />
+      </div>
+      <div>
+        <label>Weight (kg)</label>
+        <input id="profile-weight" name="weight" type="number" step="0.1" />
+      </div>
+      <div>
+        <label>Height (cm)</label>
+        <input id="profile-height" name="height" type="number" step="0.1" />
+      </div>
+      <div>
+        <label>Gender</label>
+        <select id="profile-gender" name="gender">
+          <option value="">Prefer not to say</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div>
+        <label>Health goals (comma separated)</label>
+        <input id="profile-goals" name="goals" type="text" />
+      </div>
+      <div>
+        <label>Medical conditions (comma separated)</label>
+        <input id="profile-conditions" name="medical_conditions" type="text" />
+      </div>
+      <div>
+        <label>Daily habits (comma separated)</label>
+        <input id="profile-habits" name="daily_habits" type="text" />
+      </div>
+      <div style="margin-top:12px;">
+        <button id="profile-save" class="button button-primary" type="button">Save Profile</button>
+        <span id="profile-status" style="margin-left:12px;color:var(--muted)"></span>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel-card">
+    <h3>Quick Trackers</h3>
+    <div>
+      <label>Today's water intake (L)</label>
+      <input id="tracker-water" type="number" step="0.1" />
+    </div>
+    <div>
+      <label>Last night sleep hours</label>
+      <input id="tracker-sleep" type="number" step="0.1" />
+    </div>
+    <div>
+      <label>Today's calories consumed</label>
+      <input id="tracker-calories" type="number" />
+    </div>
+    <div style="margin-top:12px;">
+      <button id="tracker-save" class="button button-primary" type="button">Save Trackers</button>
+      <span id="tracker-status" style="margin-left:12px;color:var(--muted)"></span>
+    </div>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}" defer></script>
+{% endblock %}
